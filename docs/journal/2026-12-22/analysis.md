@@ -1,7 +1,7 @@
 # 深度分析 · 2026-12-22（周二收盘）
 
 > 承接 `docs/daily-decision.md` 决策卡之外的分析；单票细节（均线、CYQ、PERF、分时）在 `docs/holdings-monitor/`，此处不重复。
-> 口径：⏳ **11-26 ~ 12-22 零成交为推算**，短线仓总资产 ⏳ 60,973.37（持仓 52,165.60 ＋ 可用 8,807.77），1% 预算 609.73。
+> 口径：✅ **11-26 ~ 12-22 零成交**（用户 12-22 确认），短线仓总资产 ⏳ 60,973.37（持仓 52,165.60 ＋ 可用 8,807.77），1% 预算 609.73。
 
 ## 要点
 
@@ -184,4 +184,4 @@
 
 ---
 
-*数据：snapshot 2026-12-22（424 只）+ `.scratch/cli1222`、`.scratch/deep1222`（`acct.txt`、`minute.txt`、`scen.txt`、`lows.txt`、`stsim.txt`、`risk.txt`、`ann_*.json`、`ff_*.json`）、`.scratch/state1222`、`.scratch/screen1222.txt` + 正文所列收评｜⏳ 11-26 ~ 12-22 零成交待对账单 / 持仓页确认*
+*数据：snapshot 2026-12-22（424 只）+ `.scratch/cli1222`、`.scratch/deep1222`（`acct.txt`、`minute.txt`、`scen.txt`、`lows.txt`、`stsim.txt`、`risk.txt`、`ann_*.json`、`ff_*.json`）、`.scratch/state1222`、`.scratch/screen1222.txt` + 正文所列收评｜✅ 11-26 ~ 12-22 零成交（用户确认），⏳ 可用资金待 App 核对*
