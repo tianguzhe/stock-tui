@@ -42,3 +42,10 @@
   for d in $(sqlite3 data/stock.db "SELECT DISTINCT trade_date FROM snapshot ORDER BY trade_date;"); do go run ./cmd/stockdb rs-rank --date "$d"; done
   ```
 - 查看数据范围：`sqlite3 data/stock.db "SELECT MIN(trade_date), MAX(trade_date), COUNT(DISTINCT trade_date) FROM snapshot;"`
+
+## decision_log 表结构关键点
+- 字段名：`log_date`（非 `date`）、`outcome_pct`（结算涨跌幅）、`outcome_date`（结算日）、`correct`（是否正确）
+- 查询示例：`SELECT log_date, code, tier, outcome_pct FROM decision_log WHERE log_date='2026-06-18';`
+- 回填条件：信号日后满 10 个交易日 snapshot 数据
+- ⚠️ **`backfill` 输出的分层胜率表不可直接引用**：`correct` 判据是 `pct > 0`（**绝对收益，不扣大盘**，`cmd/stockdb/main.go:283`），且样本高度不独立——实测 ⭐⭐⭐ 48 条中 **47 条挤在 9 个交易日、28 只标的**，前向窗口重叠，实质是「对一段行情的一次观察」而非 48 次试验
+  - 引用前三步：① 用 `COUNT(DISTINCT log_date)`/`COUNT(DISTINCT code)` 看有效样本；② **与同期全池基准对照**（同法算全池 53.4%/+4.22%，⭐⭐⭐ 为 85.4%/+18.05%，**超额才是信号**）；③ 确认各层时间窗口一致——持仓层覆盖到 08-13、⭐⭐⭐ 停在 07-14（避开 7 月下跌），**直接相减无意义**
