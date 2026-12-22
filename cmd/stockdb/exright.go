@@ -147,7 +147,7 @@ func cmdExRight(args []string) error {
 			fmt.Printf("  %s %s %s 漂移 %+.2fpt（序列 %+.2f%% vs 实际 %+.2f%%）\n", h.Code, names[h.Code], h.Date, h.DriftPct, h.SeriesPct, h.ChangePct)
 		}
 		if len(drifted) > 0 {
-			fmt.Println("修复：go run ./cmd/stockdb repair-scores --all -P 4，之后对全部交易日重排 rs-rank（见 CLAUDE.md「前复权基准漂移」）")
+			fmt.Println("修复：go run ./cmd/stockdb repair-scores --all -P 4，之后对全部交易日重排 rs-rank（见 docs/reference/snapshot-maintenance.md「前复权基准漂移」）")
 		}
 	}
 	if len(failed) > 0 {
