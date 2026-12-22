@@ -4,6 +4,7 @@
 - `cmd/indicator-analyze` — 单标的深度技术面分析 CLI（tdx.go 调用 TDX HTTP 网关，-tdx 标志显式启用）
 - `cmd/stockdb` — 数据库管理（screen/batch-save/rs-rank/backfill/backfill-date/backtest/backtest-portfolio/check-data/exright/repair-volratio/repair-scores/tag/list/history/hot）
 - `cmd/watch` — 盘中实时监控 TUI（BubbleTea，读 `.holdings` 自动展示持仓行情）
+- `cmd/holdings-report` — 每日持仓风险报告（读 `.holdings`：账户、止损合规窗口、明日 SAR/ST 预演、回本/下行频率、相关性与风险贡献、东财公告）
 - `cmd/verify-apis` — 行情接口连通性与字段校验工具
 - `main.go` — TUI 自选股行情入口（`go run .`）
 - `internal/api` — 行情 API（`FetchStocks`/`FetchMinute`/`FetchDailyKline`/`proxy_kline` 解析 + 东财反限流；`fuyao.go` 同花顺扶摇客户端：除权事件/交易日历/异动原因/回测日K）
@@ -162,6 +163,7 @@ go run ./cmd/stockdb check-data                   # 3.1 数据质量
 go run ./cmd/stockdb exright --codes sh601166,sh600036  # 3.2 除权预警（红利仓不在 .holdings）
 ./scripts/screen-stocks.sh --capital <短线仓总资产>  # 4. 正式落库每日一次，临时查询加 --dry-run
 ./scripts/gen-journal.sh                          # 5. 生成日志，须在正式 screen 之后
+go run ./cmd/holdings-report -cash <可用资金> -stops 代码:挂单价,…  # 6. 持仓风险数字，直接引用，勿再复制 .scratch 旧脚本
 ```
 - 日志 `docs/journal/YYYY-MM-DD/journal.md`：昨日复盘 / 持仓 / 明日计划 / 候补；深度分析进同目录 `analysis.md`；同步更新 `docs/daily-decision.md` 与 `docs/holdings-monitor/`
 - **持仓纪律三条**（`internal/screener` 自动输出）：收盘浮亏 ≥ 8% 离场；持有满 7 个交易日仍未盈利离场；任何浮亏禁止加仓
